@@ -215,11 +215,16 @@ export default function WhyChooseImmigrationLawyersSection({
               key={idx}
               onClick={() => setCurrentIndex(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${currentIndex === idx
+              className="flex items-center justify-center h-6 min-w-6 px-0.5 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 rounded-full transition-all duration-500 ${currentIndex === idx
                 ? "w-8 bg-[#C99A3D]"
                 : "w-2 bg-[#1A1A1A]/20 hover:bg-[#1A1A1A]/40"
                 }`}
-            />
+              />
+            </button>
           ))}
         </div>
       </div>

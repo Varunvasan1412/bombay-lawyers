@@ -239,12 +239,17 @@ export default function TestimonialSlider() {
               key={idx}
               onClick={() => setCurrentIndex(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+              className="flex items-center justify-center h-6 min-w-6 px-0.5 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 transition-all duration-300 rounded-full ${
                 safeCurrentIndex === idx
                   ? "w-8 bg-[#E6B955]"
                   : "w-2 bg-white/30 hover:bg-white/60"
               }`}
-            />
+              />
+            </button>
           ))}
         </div>
 

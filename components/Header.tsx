@@ -37,7 +37,7 @@ export default function Header() {
   const navLinks = [
     { label: "HOME", href: "/" },
     { label: "ABOUT", href: "/about" },
-    { label: "PRACTICE AREA", href: "/practice-areas", isDropdown: true },
+    { label: "PRACTICE AREAS", href: "/practice-areas", isDropdown: true },
     { label: "INSIGHTS", href: "/insights" },
     { label: "CONTACT", href: "/contact" },
   ];
@@ -75,26 +75,36 @@ export default function Header() {
                       onMouseEnter={() => setDropdownOpen(true)}
                       onMouseLeave={() => setDropdownOpen(false)}
                     >
-                      <button
-                        onClick={() => setDropdownOpen(!dropdownOpen)}
-                        style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 500, textTransform: 'uppercase' }}
-                        className={`relative py-1 flex items-center gap-1.5 transition-colors cursor-pointer font-serif text-[15px] xl:text-[16px] font-medium uppercase tracking-wider whitespace-nowrap ${isActive
-                            ? "text-[#C99A3D]"
-                            : "text-[#1E0A4D] hover:text-[#C99A3D]"
-                          }`}
-                        aria-expanded={dropdownOpen}
-                        aria-haspopup="true"
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 text-[#C99A3D] ${dropdownOpen ? "rotate-180" : ""
+                      <div className="relative py-1 flex items-center gap-1.5">
+                        <Link
+                          href={item.href}
+                          onClick={() => setDropdownOpen(false)}
+                          style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 500, textTransform: 'uppercase' }}
+                          className={`transition-colors font-serif text-[15px] xl:text-[16px] font-medium uppercase tracking-wider whitespace-nowrap ${isActive
+                              ? "text-[#C99A3D]"
+                              : "text-[#1E0A4D] hover:text-[#C99A3D]"
                             }`}
-                        />
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setDropdownOpen(!dropdownOpen)}
+                          className="cursor-pointer p-1 -m-1"
+                          aria-label="Show practice areas"
+                          aria-expanded={dropdownOpen}
+                          aria-haspopup="true"
+                        >
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 text-[#C99A3D] ${dropdownOpen ? "rotate-180" : ""
+                              }`}
+                          />
+                        </button>
                         {/* Active gold underline bar */}
                         {isActive && (
                           <span className="absolute -bottom-2 left-0 right-0 h-[2.5px] bg-[#C99A3D]" />
                         )}
-                      </button>
+                      </div>
 
                       {/* Dropdown / Mega Menu */}
                       {dropdownOpen && (

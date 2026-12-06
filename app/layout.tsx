@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import QuickLinks from "@/components/QuickLinks";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import JsonLd from "@/components/JsonLd";
+import { legalServiceSchema, websiteSchema } from "@/lib/schema";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -101,6 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[#F8F6F3] text-[#222222] selection:bg-[#C99A3D] selection:text-[#1E0A4D]"
       >
+        <JsonLd data={[legalServiceSchema(), websiteSchema()]} />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

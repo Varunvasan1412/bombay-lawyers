@@ -126,7 +126,7 @@ export default function Footer() {
               className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#E6B955] font-bold mb-3 font-cinzel"
               style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
             >
-              EXPLORE OUR WORK
+              PRACTICE AREAS
             </h3>
             <div className="w-12 h-[2px] bg-[#C99A3D] mb-6" />
 
@@ -150,7 +150,28 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/practice-areas"
+                  className="hover:text-[#E6B955] transition-colors flex items-center gap-2.5 group font-semibold text-[#E6B955]"
+                >
+                  <span className="group-hover:translate-x-1 transition-transform">
+                    View all practice areas &rarr;
+                  </span>
+                </Link>
+              </li>
             </ul>
+
+            <h3
+              className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#E6B955] font-bold mt-10 mb-3 font-cinzel"
+              style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
+            >
+              AREAS WE SERVE
+            </h3>
+            <div className="w-12 h-[2px] bg-[#C99A3D] mb-4" />
+            <p className="text-xs sm:text-sm font-sans text-neutral-200 leading-relaxed max-w-sm">
+              Cranbourne, Clyde North, Berwick, Narre Warren, Hampton Park, Dandenong, Pakenham and Officer, with online and phone consultations for clients Australia-wide.
+            </p>
           </div>
 
           {/* WORKING HOURS Column (4 Cols) */}

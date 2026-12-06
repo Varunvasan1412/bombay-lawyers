@@ -77,12 +77,12 @@ export default function WhyChooseUs() {
                       <div className="w-8 h-8 rounded-full bg-[#C99A3D]/15 flex items-center justify-center flex-shrink-0">
                         {item.iconSvg}
                       </div>
-                      <h4
+                      <h3
                         className="font-serif text-base text-white font-bold leading-snug"
                         style={{ fontFamily: '"Cormorant Garamond", serif', fontWeight: 700 }}
                       >
                         {item.title}
-                      </h4>
+                      </h3>
                     </div>
                     <p
                       className="text-xs text-neutral-300 font-sans font-medium leading-relaxed"

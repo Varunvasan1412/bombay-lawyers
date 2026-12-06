@@ -53,6 +53,8 @@ import WhoWeHelpInsolvencySection from "@/components/WhoWeHelpInsolvencySection"
 import InsolvencyFinancialChallengesSection from "@/components/InsolvencyFinancialChallengesSection";
 import InsolvencyFAQSection from "@/components/InsolvencyFAQSection";
 import { CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, practiceAreaServiceSchema } from "@/lib/schema";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -131,6 +133,15 @@ export default async function PracticeAreaDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Practice Areas", path: "/practice-areas/" },
+            { name: area.title, path: `/practice-areas/${area.slug}/` },
+          ]),
+          practiceAreaServiceSchema(area),
+        ]}
+      />
       {/* 1. Breadcrumb & Page Hero */}
       <PageHero
         breadcrumbs={[

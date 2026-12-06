@@ -51,7 +51,7 @@ export default function TopBar() {
 
           <div className="hidden md:flex items-center gap-1.5 text-[#1E0A4D]">
             <MapPin className="w-3 h-3 text-[#C99A3D]" />
-            <span className="font-semibold">Melbourne</span>
+            <span className="font-semibold">Cranbourne, Melbourne &middot; Serving clients Australia-wide</span>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default function TopBar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Bombay Lawyers on ${soc.name}`}
-              className="w-6 h-6 rounded-full border border-[#1E0A4D]/20 text-[#1E0A4D] hover:text-[#F8F6F3] hover:bg-[#1E0A4D] hover:border-[#1E0A4D] flex items-center justify-center transition-all duration-200"
+              className="w-7 h-7 rounded-full border border-[#1E0A4D]/20 text-[#1E0A4D] hover:text-[#F8F6F3] hover:bg-[#1E0A4D] hover:border-[#1E0A4D] flex items-center justify-center transition-all duration-200"
             >
               {soc.icon}
             </a>

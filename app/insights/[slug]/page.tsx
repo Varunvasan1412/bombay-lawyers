@@ -10,6 +10,8 @@ import InsightCard from "@/components/InsightCard";
 import SectionHeading from "@/components/SectionHeading";
 import { Clock, Calendar, ArrowRight, Share2, Quote } from "lucide-react";
 import ArticleFAQ, { ArticleFAQItem } from "@/components/ArticleFAQ";
+import JsonLd from "@/components/JsonLd";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 
 type ProcessedBlock =
   | { type: "h2"; text: string; id: number }
@@ -146,6 +148,15 @@ export default async function InsightDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Insights", path: "/insights/" },
+            { name: article.title, path: `/insights/${article.slug}/` },
+          ]),
+          articleSchema(article),
+        ]}
+      />
       <PageHero
         breadcrumbs={[
           { label: "Insights", href: "/insights" },
