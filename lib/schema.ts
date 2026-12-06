@@ -117,7 +117,8 @@ export function articleSchema(article: {
   const parsed = new Date(article.date);
   const datePublished = Number.isNaN(parsed.getTime())
     ? undefined
-    : `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+    : // Full date-time with a Melbourne time zone, as Google expects (ISO 8601).
+      `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}T09:00:00+10:00`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
