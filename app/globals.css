@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --e-global-color-primary: #1E0A4D;
+    --e-global-color-secondary: #4E1F88;
+    --e-global-color-text: #222222;
+    --e-global-color-accent: #C99A3D;
+    --e-global-color-95c9218: #F8F6F3;
+    --e-global-color-45aea3b: #7D53B3;
+    --e-global-color-52a2c9b: #C8973A;
+    --e-global-color-acacc96: #E6B955;
+    --e-global-color-2561918: #1A0A2E;
+    --e-global-color-5c594dd: #F5F0FF;
+    --e-global-color-e5e8741: #EDE6F5;
+    --e-global-color-047f7ef: #4B1D8F;
+    --e-global-color-fbd7943: #C8973A;
+    --e-global-color-2a21934: #FFFFFF;
+    --e-global-color-0a9dc66: #4A3570;
+    --e-global-color-a7bab66: #E6B955;
+    --e-global-color-269d5e5: #E5C06A;
+
+    /* Semantic Token Aliases */
+    --color-primary: var(--e-global-color-primary);
+    --color-secondary: var(--e-global-color-secondary);
+    --color-text: var(--e-global-color-text);
+    --color-accent: var(--e-global-color-accent);
+    --color-bg-light: var(--e-global-color-95c9218);
+    --color-dark: var(--e-global-color-2561918);
+    --color-tint: var(--e-global-color-5c594dd);
+    --border-light: rgba(30, 10, 77, 0.1);
+    --border-dark: rgba(230, 185, 85, 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--e-global-color-95c9218);
+    color: var(--e-global-color-text);
+  }
+
+  body {
+    background-color: var(--e-global-color-95c9218);
+    color: var(--e-global-color-text);
+    font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--e-global-color-accent);
+    color: var(--e-global-color-primary);
+  }
+}
+
+/* Font Family Utility Classes */
+.font-primary,
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-secondary,
+.font-cinzel {
+  font-family: var(--font-cinzel), "Cinzel Decorative", Georgia, serif;
+}
+
+.font-text,
+.font-sans {
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom Scrollbar with brand theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #C99A3D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1E0A4D;
+}
+
+/* Transitions */
+.transition-luxury {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hero banner responsive object positioning */
+.hero-banner-mobile {
+  object-fit: cover !important;
+  object-position: right bottom !important;
+}
+
+.hero-banner-tablet {
+  object-fit: cover !important;
+  object-position: right bottom !important;
+}
+
+.hero-banner-desktop,
+.hero-banner-img {
+  object-fit: cover !important;
+  object-position: right bottom !important;
+}
+

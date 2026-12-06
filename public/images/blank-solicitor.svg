@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E0A4D"/>
+      <stop offset="50%" stop-color="#160833"/>
+      <stop offset="100%" stop-color="#0F0524"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6B955"/>
+      <stop offset="50%" stop-color="#C99A3D"/>
+      <stop offset="100%" stop-color="#9E7624"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#C99A3D" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1E0A4D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="533" fill="url(#bgGrad)"/>
+  <rect width="400" height="533" fill="url(#glow)"/>
+
+  <!-- Subtle Decorative Gold Ring in Background -->
+  <circle cx="200" cy="210" r="140" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.25" stroke-dasharray="6 6"/>
+  <circle cx="200" cy="210" r="110" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.15"/>
+
+  <!-- Generic Blank Person / Lawyer Silhouette -->
+  <!-- Head -->
+  <circle cx="200" cy="180" r="55" fill="url(#goldGrad)" opacity="0.3"/>
+  <!-- Body / Shoulders -->
+  <path d="M 90 410 C 90 300, 140 260, 200 260 C 260 260, 310 300, 310 410 Z" fill="url(#goldGrad)" opacity="0.25"/>
+  <!-- Suit Collar Detail -->
+  <path d="M 170 265 L 200 330 L 230 265" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.4"/>
+  <path d="M 200 330 L 200 420" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Outer Border Line -->
+  <rect x="15" y="15" width="370" height="503" rx="12" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.3"/>
+</svg>
