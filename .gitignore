@@ -64,3 +64,11 @@ $RECYCLE.BIN/
 *.xlsx
 *.pdf
 ~$*
+
+# AI assistant instruction files (local only)
+/AGENTS.md
+/CLAUDE.md
+
+# old saved WordPress page (not used by the site)
+/public/images/Bombay Lawyers.html
+/public/images/Bombay Lawyers_files/
