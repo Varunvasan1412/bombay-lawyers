@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <div className="inline-flex items-center gap-3 mb-4">
                   <span className="w-6 h-[2px] bg-[#C99A3D]" />
                   <span
-                    className="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#C99A3D] font-bold"
+                    className="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#8B6A24] font-bold"
                     style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
                   >
                     OUR CHAMBERS

@@ -926,7 +926,7 @@ export const teamMembers: TeamMember[] = [
 export const officeLocations: OfficeLocation[] = [
   {
     city: "Cranbourne",
-    address: "Suite 5/105 A High St, Cranbourne VIC 3977, Australia",
+    address: "Suite 5/105A High St, Cranbourne VIC 3977, Australia",
     phone: "+61 405 555 576",
     email: "info@bombaylawyers.com.au",
     hours: "Mon – Fri: 9:00 AM – 5:00 PM AEST"
@@ -939,8 +939,14 @@ export const siteConfig = {
   description: "AUSTRALIAN BOUTIQUE LAW FIRM",
   phone: "+61 405 555 576",
   email: "info@bombaylawyers.com.au",
-  address: "Suite 5/105 A High St, Cranbourne VIC 3977, Australia",
+  address: "Suite 5/105A High St, Cranbourne VIC 3977, Australia",
   facebook: "https://www.facebook.com/profile.php?id=61594121025620",
-  linkedin: "https://www.linkedin.com/company/bombay-lawyers/about/?viewAsMember=true",
+  linkedin: "https://www.linkedin.com/company/bombay-lawyers/",
+  instagram: "https://www.instagram.com/bombaylawyers/",
+  // Google reviews (main Bombay Lawyers profile)
+  googleReviewLink: "https://g.page/r/CTrkieRMCydCEBM/review",
+  googleMapsUrl: "https://maps.google.com/?cid=4766791155474621498",
+  // Featurable widget ID for live Google reviews. Leave "" to show the saved reviews below instead.
+  featurableWidgetId: "",
   copyrightYear: 2026
 };

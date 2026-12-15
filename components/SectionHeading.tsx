@@ -36,7 +36,7 @@ export default function SectionHeading({
           <span className="w-6 h-[2px] bg-[#C99A3D]" />
           <span
             className={`text-xs sm:text-sm uppercase tracking-[0.24em] font-bold ${
-              isDark ? "text-[#E6B955]" : "text-[#C99A3D]"
+              isDark ? "text-[#E6B955]" : "text-[#7A5C1E]"
             }`}
             style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
           >
@@ -66,7 +66,7 @@ export default function SectionHeading({
       >
         {title}{" "}
         {italicWord && (
-          <span className="italic font-bold text-[#C99A3D]">
+          <span className={`italic font-bold ${isDark ? "text-[#C99A3D]" : "text-[#8B6A24]"}`}>
             {italicWord}
           </span>
         )}

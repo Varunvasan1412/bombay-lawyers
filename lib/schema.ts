@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/data";
 export const SITE_URL = "https://bombaylawyers.com.au";
 const ORG_ID = `${SITE_URL}/#organization`;
 
-const sameAs = [siteConfig.facebook, siteConfig.linkedin.split("?")[0]].filter(Boolean);
+const sameAs = [siteConfig.facebook, siteConfig.linkedin.split("?")[0], siteConfig.instagram].filter(Boolean);
 
 const areaServed = [
   "Cranbourne",

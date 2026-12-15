@@ -45,7 +45,7 @@ export default function WhatWeDoSection({ className = "" }: WhatWeDoSectionProps
     {
       title: "Insolvency & Restructuring",
       description: "Practical solutions for businesses and individuals facing financial challenges.",
-      href: "/practice-areas/insolvency-restructuring",
+      href: "/practice-areas/insolvency-liquidation",
       icon: RefreshCw,
     },
   ];

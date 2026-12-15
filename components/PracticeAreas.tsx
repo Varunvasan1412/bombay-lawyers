@@ -77,7 +77,7 @@ export default function PracticeAreas() {
         {/* Section Header */}
         <div className="text-center mb-14 lg:mb-20 max-w-3xl mx-auto">
           <span
-            className="font-cinzel text-[#C99A3D] text-xs sm:text-sm uppercase tracking-[0.24em] font-bold block mb-3"
+            className="font-cinzel text-[#8B6A24] text-xs sm:text-sm uppercase tracking-[0.24em] font-bold block mb-3"
             style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
           >
             OUR PRACTICE AREAS

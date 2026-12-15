@@ -81,7 +81,7 @@ export default function Header() {
                           onClick={() => setDropdownOpen(false)}
                           style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 500, textTransform: 'uppercase' }}
                           className={`transition-colors font-serif text-[15px] xl:text-[16px] font-medium uppercase tracking-wider whitespace-nowrap ${isActive
-                              ? "text-[#C99A3D]"
+                              ? "text-[#8B6A24]"
                               : "text-[#1E0A4D] hover:text-[#C99A3D]"
                             }`}
                         >
@@ -169,7 +169,7 @@ export default function Header() {
                     href={item.href}
                     style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 500, textTransform: 'uppercase' }}
                     className={`relative py-1 transition-colors font-serif text-[15px] xl:text-[16px] font-medium uppercase tracking-wider whitespace-nowrap ${isActive
-                        ? "text-[#C99A3D]"
+                        ? "text-[#8B6A24]"
                         : "text-[#1E0A4D] hover:text-[#C99A3D]"
                       }`}
                   >

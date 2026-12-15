@@ -29,7 +29,7 @@ export default function InsightCard({ article }: InsightCardProps) {
           {/* Category & Metadata Bar */}
           <div className="flex items-center justify-between text-xs text-[#555048] font-semibold mb-3 pb-3 border-b border-[#EAE3D4]">
             <span
-              className="text-[#C99A3D] font-bold text-[11px] uppercase tracking-wider block"
+              className="text-[#8B6A24] font-bold text-[11px] uppercase tracking-wider block"
               style={{ fontFamily: '"Cinzel", serif', fontWeight: 700 }}
             >
               {article.category}

@@ -192,7 +192,7 @@ export default function OurInsolvencyServicesSection({
                   </div>
                   <div>
                     <span 
-                      className="text-[10px] uppercase tracking-[0.25em] text-[#C99A3D] font-bold block"
+                      className="text-[10px] uppercase tracking-[0.25em] text-[#8B6A24] font-bold block"
                       style={{ fontFamily: "var(--font-cinzel), serif" }}
                     >
                       {activeCategory.eyebrow}

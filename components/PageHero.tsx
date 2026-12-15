@@ -102,7 +102,7 @@ export default function PageHero({
             <span className="w-6 h-[2px] bg-[#C99A3D]" />
             <span
               className={`text-xs sm:text-sm uppercase tracking-[0.25em] font-sans font-bold ${
-                isDark ? "text-[#E6B955]" : "text-[#C99A3D]"
+                isDark ? "text-[#E6B955]" : "text-[#8B6A24]"
               }`}
               style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
             >

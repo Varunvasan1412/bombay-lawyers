@@ -96,7 +96,7 @@ export default function CriminalLawIntroSection({ className = "" }: CriminalLawI
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[2px] bg-[#C99A3D]" />
               <span
-                className="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#C99A3D] font-bold"
+                className="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#8B6A24] font-bold"
                 style={{ fontFamily: "var(--font-cinzel), serif", fontWeight: 700 }}
               >
                 CRIMINAL DEFENCE PRACTICE
@@ -164,7 +164,7 @@ export default function CriminalLawIntroSection({ className = "" }: CriminalLawI
                   )}
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#C99A3D] font-bold block" style={{ fontFamily: "var(--font-cinzel), serif" }}>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#8B6A24] font-bold block" style={{ fontFamily: "var(--font-cinzel), serif" }}>
                     FEATURED DEFENCE PILLAR
                   </span>
                   <h3 className="font-serif text-lg text-[#1E0A4D] font-bold leading-tight" style={{ fontFamily: "var(--font-cormorant), serif" }}>
@@ -227,7 +227,7 @@ export default function CriminalLawIntroSection({ className = "" }: CriminalLawI
                         {item.title}
                       </h4>
                       <span
-                        className={`text-[10px] font-sans font-medium block truncate ${isSelected ? "text-[#E6B955]" : "text-[#C99A3D]"
+                        className={`text-[10px] font-sans font-medium block truncate ${isSelected ? "text-[#E6B955]" : "text-[#8B6A24]"
                           }`}
                       >
                         {item.subtext}

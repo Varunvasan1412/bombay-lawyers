@@ -1,56 +1,35 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
     <section className="relative w-full h-[580px] sm:h-[620px] md:h-[580px] lg:h-[calc(100vh-126px)] lg:min-h-[480px] lg:max-h-[720px] 2xl:max-h-[780px] bg-[#160833] text-white overflow-hidden flex items-start md:items-center">
-      {/* Background Images: Responsive per device breakpoint */}
+      {/* Background image: ONE <picture> so each device downloads only its own image.
+          (Three separate priority images made every device preload all three, slowing mobile.) */}
       <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-        {/* Mobile Background (<768px) */}
-        <div className="relative w-full h-full md:hidden">
-          <Image
-            src="/images/Home Page hero image - mobile.webp"
+        <picture>
+          <source media="(min-width: 1024px)" srcSet="/images/banner_hero.webp" />
+          <source media="(min-width: 768px)" srcSet="/images/Home%20Page%20hero%20image%20-%20tablet.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/Home%20Page%20hero%20image%20-%20mobile.webp"
             alt="Bombay Lawyers, a boutique law firm in Cranbourne, Melbourne"
-            fill
-            priority
-            sizes="100vw"
-            className="hero-banner-mobile"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 w-full h-full hero-banner-img"
           />
-          {/* Subtle top gradient overlay to guarantee crystal clear contrast for hero text */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#160833]/85 via-[#160833]/30 to-transparent pointer-events-none" />
-        </div>
+        </picture>
 
-        {/* Tablet Background (768px - 1023px) */}
-        <div className="relative w-full h-full hidden md:block lg:hidden">
-          <Image
-            src="/images/Home Page hero image - tablet.webp"
-            alt="Bombay Lawyers, a boutique law firm in Cranbourne, Melbourne"
-            fill
-            priority
-            sizes="100vw"
-            className="hero-banner-tablet"
-          />
-          {/* Left-to-right gradient for tablet text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#160833] via-[#160833]/70 to-transparent pointer-events-none" />
-        </div>
-
-        {/* Desktop Background (>=1024px) */}
-        <div className="relative w-full h-full hidden lg:block">
-          <Image
-            src="/images/banner_hero.webp"
-            alt="Bombay Lawyers, a boutique law firm in Cranbourne, Melbourne"
-            fill
-            priority
-            sizes="100vw"
-            className="hero-banner-desktop"
-          />
-          {/* Soft gradient overlay to preserve text contrast while framing arch, pillars, and logo */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#160833] via-[#160833]/70 md:via-[#160833]/35 to-transparent pointer-events-none" />
-        </div>
+        {/* Mobile (<768px): subtle top gradient for hero text contrast */}
+        <div className="absolute inset-0 md:hidden bg-gradient-to-b from-[#160833]/85 via-[#160833]/30 to-transparent pointer-events-none" />
+        {/* Tablet (768px - 1023px): left-to-right gradient */}
+        <div className="absolute inset-0 hidden md:block lg:hidden bg-gradient-to-r from-[#160833] via-[#160833]/70 to-transparent pointer-events-none" />
+        {/* Desktop (>=1024px): soft gradient framing arch, pillars and logo */}
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#160833] via-[#160833]/35 to-transparent pointer-events-none" />
       </div>
 
       {/* Hero Content Overlay */}

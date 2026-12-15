@@ -131,7 +131,7 @@ export default function QuickLinks() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">
-                      <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider font-sans text-neutral-400 group-hover:text-[#9B7B38] transition-colors">
+                      <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider font-sans text-neutral-600 group-hover:text-[#8B6A24] transition-colors">
                         {item.source}
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#C99A3D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0" />
@@ -181,7 +181,7 @@ export default function QuickLinks() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">
-                      <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider font-sans text-neutral-400 group-hover:text-[#9B7B38] transition-colors">
+                      <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider font-sans text-neutral-600 group-hover:text-[#8B6A24] transition-colors">
                         {item.source}
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#C99A3D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0" />

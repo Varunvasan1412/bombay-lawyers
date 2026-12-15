@@ -123,7 +123,7 @@ export default function WhyChooseImmigrationLawyersSection({
           {/* Slider Navigation Arrows & Step Counter */}
           <div className="flex items-center gap-4 self-start md:self-end flex-shrink-0">
             <span
-              className="text-xs uppercase tracking-[0.2em] text-[#C99A3D] font-bold font-sans"
+              className="text-xs uppercase tracking-[0.2em] text-[#8B6A24] font-bold font-sans"
               style={{ fontFamily: 'var(--font-cinzel), serif' }}
             >
               0{currentIndex + 1} / 0{reasons.length}

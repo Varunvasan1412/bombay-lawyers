@@ -86,7 +86,7 @@ export default function InsolvencySupportingBusinessesSection({
         <div className="flex items-center justify-center gap-3.5 mb-10 sm:mb-12">
           <span className="w-10 sm:w-16 h-[1px] bg-[#C99A3D]" />
           <span 
-            className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C99A3D] font-bold"
+            className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8B6A24] font-bold"
             style={{ fontFamily: "var(--font-cinzel), serif" }}
           >
             Our team regularly assists:
@@ -114,7 +114,7 @@ export default function InsolvencySupportingBusinessesSection({
                       <IconComponent className="w-6 h-6" />
                     </div>
                     <span 
-                      className="text-xs font-serif font-bold text-[#C99A3D]"
+                      className="text-xs font-serif font-bold text-[#8B6A24]"
                       style={{ fontFamily: "var(--font-cormorant), serif" }}
                     >
                       {item.number}

@@ -59,7 +59,7 @@ export default function OurCommitmentSection({ className = "" }: OurCommitmentSe
                 </div>
                 <div>
                   <span
-                    className="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#C99A3D] font-bold block mb-1 sm:mb-1.5"
+                    className="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#8B6A24] font-bold block mb-1 sm:mb-1.5"
                     style={{ fontFamily: 'var(--font-cinzel), serif', fontWeight: 700 }}
                   >
                     OUR COMMITMENT IS SIMPLE:

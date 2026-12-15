@@ -3,16 +3,45 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Quote, Star, ShieldCheck, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { siteConfig } from "@/lib/data";
 
 interface TestimonialItem {
-  id: number;
+  id: number | string;
   author: string;
   rating: number;
   quote: string;
+  date?: string;
+}
+
+// Shape of the Featurable API response (only the fields we use).
+interface FeaturableReview {
+  reviewId: string;
+  reviewer?: { displayName?: string; isAnonymous?: boolean };
+  starRating?: number | string;
+  comment?: string;
+  createTime?: string;
+}
+
+const STAR_WORDS: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
+
+function toStars(value: number | string | undefined): number {
+  const n = typeof value === "number" ? value : STAR_WORDS[String(value).toUpperCase()] ?? Number(value);
+  return Number.isFinite(n) ? Math.min(5, Math.max(1, Math.round(n))) : 5;
+}
+
+function formatDate(iso?: string): string | undefined {
+  if (!iso) return undefined;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? undefined
+    : d.toLocaleDateString("en-AU", { month: "short", year: "numeric" });
 }
 
 export default function TestimonialSlider() {
-  const clientReviews: TestimonialItem[] = [
+  // Old hardcoded reviews (copies of Google reviews), replaced by live Google reviews via Featurable.
+  // Kept here commented out for reference.
+  const savedReviews: TestimonialItem[] = [
+    /*
     {
       id: 1,
       author: "Bhawana B",
@@ -48,7 +77,45 @@ export default function TestimonialSlider() {
       quote:
         "Graet service by Bombay migrations .\nThey make us understand all the process of my mom n dads PR files.\nAll the proess Is very smooth.\nThe fee is fare.\nThanks again",
     },
+    */
   ];
+
+  const [clientReviews, setClientReviews] = useState<TestimonialItem[]>(savedReviews);
+  const [summary, setSummary] = useState<{ rating: number; count: number; url: string } | null>(null);
+
+  // Load live Google reviews through Featurable (no API key needed; widget ID only).
+  useEffect(() => {
+    const widgetId = siteConfig.featurableWidgetId;
+    if (!widgetId) return;
+    let cancelled = false;
+    fetch(`https://featurable.com/api/v1/widgets/${widgetId}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((data) => {
+        if (cancelled || !data?.success) return;
+        const live: TestimonialItem[] = ((data.reviews ?? []) as FeaturableReview[])
+          .filter((r) => r.comment && r.comment.trim().length > 0)
+          .sort((a, b) => (b.createTime ?? "").localeCompare(a.createTime ?? ""))
+          .map((r) => ({
+            id: r.reviewId,
+            author: r.reviewer?.isAnonymous ? "Google user" : r.reviewer?.displayName ?? "Google user",
+            rating: toStars(r.starRating),
+            quote: r.comment!.trim(),
+            date: formatDate(r.createTime),
+          }));
+        if (live.length > 0) setClientReviews(live);
+        const count = Number(data.totalReviewCount);
+        const rating = Number(data.averageRating);
+        if (count > 0 && rating > 0) {
+          setSummary({ rating, count, url: data.profileUrl || siteConfig.googleMapsUrl });
+        }
+      })
+      .catch(() => {
+        /* keep the saved reviews */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(3);
@@ -117,6 +184,9 @@ export default function TestimonialSlider() {
     touchStartX.current = null;
     touchEndX.current = null;
   };
+
+  // Hide the whole section until live reviews have loaded (or if they cannot be loaded).
+  if (clientReviews.length === 0) return null;
 
   return (
     <section
@@ -224,6 +294,9 @@ export default function TestimonialSlider() {
                       <span className="text-[12px] sm:text-[13px] font-sans font-semibold text-neutral-100 truncate">
                         {item.author}
                       </span>
+                      <span className="ml-auto text-[11px] font-sans text-neutral-300 whitespace-nowrap">
+                        Google review{item.date ? ` \u00b7 ${item.date}` : ""}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -261,8 +334,28 @@ export default function TestimonialSlider() {
               className="text-xs font-sans font-semibold uppercase tracking-wider text-neutral-300"
               style={{ fontFamily: "var(--font-cinzel), serif" }}
             >
-              5.0 Star Rated Client Satisfaction &bull; Google Reviews
+              {summary
+                ? `${summary.rating.toFixed(1)} \u2605 from ${summary.count} Google reviews`
+                : "5.0 Star Rated \u2022 Google Reviews"}
             </span>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-sans font-semibold">
+            <a
+              href={summary?.url || siteConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E6B955] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Read all reviews on Google
+            </a>
+            <a
+              href={siteConfig.googleReviewLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E6B955] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Leave a review
+            </a>
           </div>
         </div>
       </div>
